@@ -432,6 +432,14 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
 @media (max-width:560px){.trust{grid-template-columns:1fr;gap:8px}.trust li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:12px 14px}
 .trust i,.trust .tr-g{grid-row:1/3;margin:0}.trust b{font-size:1.05rem}}
 .field input::placeholder{color:var(--muted);opacity:.7}
+/* ===== PARALAKSA: prześwitujące zdjęcia aut w tle sekcji ===== */
+[data-px]{position:relative;isolation:isolate;overflow:clip}
+.px{position:absolute;left:0;right:0;top:-18%;height:136%;z-index:-1;pointer-events:none;will-change:transform;
+background:var(--src) center/cover no-repeat;opacity:.22;filter:grayscale(.35) contrast(1.05);
+-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.px::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,var(--bg) 85%)}
+@media (max-width:767px){.px{opacity:.18}}
+@media (prefers-reduced-motion:reduce){.px{top:0;height:100%;transform:none!important}}
 </style>
 </head>
 <body>
@@ -481,7 +489,7 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
   </div>
 </section>
 
-<section class="sec" id="oferta">
+<section class="sec" id="oferta" data-px="budynek-bmw-m4.webp">
   <div class="wrap">
     <div class="sh rv"><h2>Co możemy zrobić dla Twojego auta</h2></div>
     <div class="ob">
@@ -582,7 +590,7 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
   </div>
 </section>
 
-<section class="sec" id="realizacje" style="padding-top:0">
+<section class="sec" id="realizacje" style="padding-top:0" data-px="budynek-audi-rs7.webp">
   <div class="wrap"><div class="sh rv"><h2>Nasze realizacje</h2><div class="car-nav"><button class="car-btn" id="car-prev" aria-label="Poprzednie realizacje" disabled><i class="ph ph-arrow-left"></i></button><button class="car-btn" id="car-next" aria-label="Następne realizacje"><i class="ph ph-arrow-right"></i></button><a href="/realizacje/" class="btn btn-ink">Więcej realizacji<i class="ph ph-arrow-right"></i></a></div></div></div>
   <div class="reel" id="reel" tabindex="0" role="region" aria-roledescription="karuzela" aria-label="Nasze realizacje">
     <figure class="t t-photo"><img src="zdjecia/wybrane/real-audi-rs5.webp" alt="Audi RS5 w AutoKlinice" loading="lazy"><figcaption class="in"><b>Audi RS5</b></figcaption></figure>
@@ -597,7 +605,7 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
   <div class="wrap"><div class="car-prog"><span id="car-bar"></span></div></div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec" style="padding-top:0" data-px="real-audi-r8.webp">
   <div class="wrap">
     <div class="sh rv"><h2>Od telefonu do odbioru</h2></div>
     <div class="sb">
@@ -641,7 +649,7 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
   </div>
 </section>
 
-<section class="sec" id="kontakt" style="padding-top:0">
+<section class="sec" id="kontakt" style="padding-top:0" data-px="budynek-dodge.webp">
   <div class="wrap cb">
     <div class="t t-photo c-main rv">
       <img src="zdjecia/wybrane/mycie-myjka.webp" alt="" loading="lazy">
@@ -713,6 +721,12 @@ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;moved=M
 addEventListener('pointerup',()=>{if(!down)return;down=false;if(r.classList.contains('drag')){r.classList.remove('drag');const st=step(),o=r.scrollLeft;r.scrollTo({left:Math.round(o/st)*st})}});
 r.addEventListener('click',e=>{if(moved>4){e.preventDefault();e.stopPropagation()}},true);
 })();
+(()=>{const L=[...document.querySelectorAll('[data-px]')].map(sec=>{const d=document.createElement('div');d.className='px';d.setAttribute('aria-hidden','true');
+d.style.setProperty('--src','url(zdjecia/wybrane/'+sec.dataset.px+')');sec.prepend(d);return [sec,d]});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t=0;
+const run=()=>{t=0;const vh=innerHeight;for(const [sec,d] of L){const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;
+const p=(r.top+r.height/2-vh/2)/(vh+r.height);d.style.transform='translate3d(0,'+(p*-26).toFixed(2)+'%,0)'}};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run();})();
 </script>
 </body>
 </html>
