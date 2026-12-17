@@ -432,6 +432,16 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
 @media (max-width:560px){.trust{grid-template-columns:1fr;gap:8px}.trust li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:12px 14px}
 .trust i,.trust .tr-g{grid-row:1/3;margin:0}.trust b{font-size:1.05rem}}
 .field input::placeholder{color:var(--muted);opacity:.7}
+/* ===== WhatsApp: pływający przycisk ===== */
+.wa{position:fixed;right:24px;bottom:24px;z-index:70;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:2rem;
+box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5);transition:transform .25s var(--ease);animation:wa-pulse 2.8s 2s infinite}
+.wa:hover{transform:scale(1.07)}.wa:active{transform:scale(.96)}
+.wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wa-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;background:var(--black);color:var(--ink);font-size:.85rem;font-weight:700;padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.wa:hover .wa-tip,.wa:focus-visible .wa-tip{opacity:1;transform:translate(0,-50%)}
+@keyframes wa-pulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.45)}70%,100%{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 16px rgba(37,211,102,0)}}
+@media (max-width:767px){.wa{right:14px;bottom:86px;width:54px;height:54px;font-size:1.8rem}.wa-tip{display:none}}
+@media (prefers-reduced-motion:reduce){.wa{animation:none}}
 </style>
 </head>
 <body>
@@ -688,6 +698,7 @@ h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.8rem)}
   </div>
 </footer>
 
+<a class="wa" href="https://wa.me/48606207777?text=Dzie%C5%84%20dobry%2C%20mam%20pytanie%20o%20us%C5%82ug%C4%99" target="_blank" rel="noopener" aria-label="Napisz do nas na WhatsAppie"><i class="ph-fill ph-whatsapp-logo"></i><span class="wa-tip">Napisz na WhatsAppie</span></a>
 <div class="mbar"><a href="tel:+48606207777"><i class="ph ph-phone"></i>Zadzwoń</a><a href="#kontakt">Zostaw numer</a></div>
 
 <script>
