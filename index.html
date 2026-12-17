@@ -444,6 +444,18 @@ box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5);transition:tr
 @media (prefers-reduced-motion:reduce){.wa{animation:none}}
 .wa-logo{width:32px;height:32px;display:block}
 @media (max-width:767px){.wa-logo{width:29px;height:29px}}
+/* dymek WhatsApp po 60% strony */
+.wa-bub{position:fixed;right:24px;bottom:98px;z-index:71;max-width:270px;background:#fff;color:#111;border-radius:18px 18px 4px 18px;box-shadow:0 14px 40px rgba(0,0,0,.5);
+opacity:0;transform:translateY(10px) scale(.96);transform-origin:100% 100%;transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
+.wa-bub.on{opacity:1;transform:none;pointer-events:auto}
+.wa-bub::after{content:"";position:absolute;right:22px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.wa-bub a{display:flex;flex-direction:column;gap:3px;padding:16px 42px 16px 18px;color:inherit}
+.wa-bub b{font-family:var(--d);font-weight:800;font-size:1.05rem;text-transform:uppercase;line-height:1.1}
+.wa-bub span{font-size:.9rem;color:#3a3d42}
+.wa-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:#eef0f2;color:#333;display:grid;place-items:center;cursor:pointer;font-size:.9rem;z-index:1}
+.wa-x:hover{background:#dfe2e6}
+@media (max-width:767px){.wa-bub{right:14px;bottom:152px;max-width:240px}}
+@media (prefers-reduced-motion:reduce){.wa-bub{transition:none}}
 </style>
 </head>
 <body>
@@ -701,6 +713,10 @@ box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5);transition:tr
 </footer>
 
 <a class="wa" href="https://wa.me/48606207777?text=Dzie%C5%84%20dobry%2C%20mam%20pytanie%20o%20us%C5%82ug%C4%99" target="_blank" rel="noopener" aria-label="Napisz do nas na WhatsAppie"><svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wa-tip">Napisz na WhatsAppie</span></a>
+<div class="wa-bub" id="wa-bub" role="status" aria-live="polite" hidden>
+  <button class="wa-x" type="button" aria-label="Zamknij"><i class="ph ph-x"></i></button>
+  <a href="https://wa.me/48606207777?text=Dzie%C5%84%20dobry%2C%20mam%20pytanie%20o%20us%C5%82ug%C4%99" target="_blank" rel="noopener"><b>Masz jakieś pytania?</b><span>Napisz do nas na WhatsAppie</span></a>
+</div>
 <div class="mbar"><a href="tel:+48606207777"><i class="ph ph-phone"></i>Zadzwoń</a><a href="#kontakt">Zostaw numer</a></div>
 
 <script>
@@ -726,6 +742,12 @@ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;moved=M
 addEventListener('pointerup',()=>{if(!down)return;down=false;if(r.classList.contains('drag')){r.classList.remove('drag');const st=step(),o=r.scrollLeft;r.scrollTo({left:Math.round(o/st)*st})}});
 r.addEventListener('click',e=>{if(moved>4){e.preventDefault();e.stopPropagation()}},true);
 })();
+(()=>{const b=document.getElementById('wa-bub');if(!b)return;let seen=false;try{seen=sessionStorage.getItem('waBub')==='1'}catch(e){}
+if(seen)return;b.hidden=false;let shown=false;
+const close=()=>{b.classList.remove('on');try{sessionStorage.setItem('waBub','1')}catch(e){}removeEventListener('scroll',chk)};
+const chk=()=>{if(shown)return;const max=document.documentElement.scrollHeight-innerHeight;if(max>0&&scrollY/max>=.6){shown=true;b.classList.add('on')}};
+b.querySelector('.wa-x').onclick=close;b.querySelector('a').addEventListener('click',close);
+addEventListener('scroll',chk,{passive:true});chk();})();
 </script>
 </body>
 </html>
